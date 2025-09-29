@@ -1,16 +1,18 @@
-package org.example
+import org.example.model.Libro
+import org.example.model.LibroFisico
+import org.example.model.LibroDigital
+import repository.LibroRepository
+import service.GestorPrestamos
+import service.UIService
+import org.example.service.EstadoPrestamoService
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+// Repositorio global para manejar los libros
+val repositorio = LibroRepository()
+val libroService = GestorPrestamos(repositorio)
+val uiService = UIService(libroService)
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
-    }
+fun main (){
+    // Inicializar datos solo una vez al inicio
+    libroService.inicializarDatosPrueba()
+    uiService.programaPrincipal()
 }

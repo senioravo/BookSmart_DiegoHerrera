@@ -1,3 +1,5 @@
+package org.example.service
+
 sealed class EstadoPrestamoService {
     object Disponible : EstadoPrestamoService()
     object Pendiente : EstadoPrestamoService()

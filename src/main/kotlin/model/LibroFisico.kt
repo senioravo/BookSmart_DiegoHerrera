@@ -1,3 +1,7 @@
+package org.example.model
+
+import org.example.service.EstadoPrestamoService
+
 //clase hija libroFisico que hereda de libro y puede ser referencia o no
 class LibroFisico(
     isbn: Int,
@@ -11,13 +15,11 @@ class LibroFisico(
     //funcion por describir
     override fun calcularPrecioPrestamo(): Double {
         return if (esReferencia) {
-            estado = EstadoPrestamo.Error("Libro de referencia no puede ser prestado")
-            println("El libro es solo de referencia, no es posible prestar.")
+            // No cambiar el estado, solo retornar 0 si es de referencia
             0.0
         } else {
-            estado = EstadoPrestamo.Disponible
-            println("Calculando precio con peso adicional.")
-            (precioBase * diasPrestamo) + peso * 1000
+            // Solo calcular el precio, no cambiar el estado
+            precioBase + (diasPrestamo * 390) + (peso * 1000)
         }
     }
 }

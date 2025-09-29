@@ -1,5 +1,8 @@
+package org.example.model
+import org.example.service.EstadoPrestamoService
+
 //clase hija que hereda de Libro y tiene un atributo opcional drm:boolean
-class LibroDigital(
+open class LibroDigital(
     isbn: Int,
     titulo: String,
     autor: String,
@@ -10,12 +13,10 @@ class LibroDigital(
     //funcion por describir
     override fun calcularPrecioPrestamo(): Double {
         return if (drm) {
-            estado = EstadoPrestamo.Pendiente // Mejor: indica que está listo para préstamo
-            println("El libro tiene DRM, se aplica un recargo del 20%")
-            (precioBase * diasPrestamo) * 1.2
+            // Solo calcular el precio, no cambiar el estado
+            (precioBase + (diasPrestamo * 390)) * 1.2
         } else {
-            estado = EstadoPrestamo.Error("Libro digital sin DRM no puede ser prestado")
-            println("El libro no tiene DRM, no es posible prestar.")
+            // Solo retornar 0, no cambiar el estado
             0.0
         }
     }

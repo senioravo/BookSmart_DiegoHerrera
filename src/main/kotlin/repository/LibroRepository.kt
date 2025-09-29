@@ -1,10 +1,10 @@
-package repositories
-import model.Libro
-import model.LibroDigital
-import model.LibroFisico
+package repository
+import org.example.model.Libro
+import org.example.model.LibroDigital
+import org.example.model.LibroFisico
 
 //clase LibroRepository con una lista mutable de libros (List<Libro>) y funciones para agregar, eliminar, buscar y listar libros
-class LibroRepository {
+public class LibroRepository {
     private val libros: MutableList<Libro> = mutableListOf()
 
     fun agregarLibro(libro: Libro) {
